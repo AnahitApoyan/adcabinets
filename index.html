@@ -71,6 +71,22 @@
       .card:hover { transform: none; }
       .services { grid-template-columns: 1fr; }
     }
+
+    .process { background: #fff; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; margin-top: 1rem; }
+    .step { text-align: center; padding: 1.5rem; }
+    .step-num { width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 50%; background: var(--accent); color: var(--dark); font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(246,174,20,0.35); }
+    .step h3 { color: var(--dark); margin-bottom: 0.5rem; }
+    .cta-band { background: linear-gradient(120deg, var(--dark), #2a2d33); color: #fff; text-align: center; padding: 4rem 2rem; }
+    .cta-band h2 { color: #fff; font-size: 2rem; margin-bottom: 0.5rem; }
+    .cta-band p { color: #ddd; margin-bottom: 1.8rem; font-size: 1.1rem; }
+    .cta-band .phone { display: inline-block; margin-top: 1.2rem; color: var(--accent); font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+    .call-fab { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; background: var(--accent); color: var(--dark); padding: 0.85rem 1.3rem; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgba(0,0,0,0.3); }
+    .call-fab:hover { transform: translateY(-2px); }
+    @media (max-width: 600px) {
+      .cta-band { padding: 3rem 1.25rem; }
+      .cta-band h2 { font-size: 1.6rem; }
+    }
   </style>
 </head>
 <body>
@@ -125,6 +141,28 @@
           <li>Custom built-in cabinets</li>
           <li>Shelving, drawers, and hanging rods</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="process">
+    <h2>How It Works</h2>
+    <p class="lead">A simple process from first call to finished installation.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Free Consultation</h3>
+        <p>Tell us about your space. We talk through your goals and budget, and we can visit to measure.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Custom Design</h3>
+        <p>We design your cabinets around how you cook, store things, and get ready each day.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Careful Installation</h3>
+        <p>Our team installs everything with care and cleans up when the job is done.</p>
       </div>
     </div>
   </section>
@@ -245,6 +283,13 @@
     </div>
   </section>
 
+  <div class="cta-band">
+    <h2>Ready to upgrade your space?</h2>
+    <p>Get a free estimate for your kitchen, bathroom, or closet.</p>
+    <a class="btn" href="#contact">Get Your Free Estimate</a><br>
+    <a class="phone" href="tel:+18182848110">Or call (818) 284-8110</a>
+  </div>
+
   <section id="contact" class="contact-box">
     <h2>Contact Us</h2>
     <p class="lead">Ready to start your project? Request a free estimate.</p>
@@ -257,6 +302,8 @@
     <img src="images/logo.jpg" alt="AD Cabinets">
     <p>&copy; 2026 AD Cabinets. All rights reserved.</p>
   </footer>
+
+  <a class="call-fab" href="tel:+18182848110">Call Now</a>
 
 </body>
 </html>

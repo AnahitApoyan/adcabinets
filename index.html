@@ -87,7 +87,76 @@
       .cta-band { padding: 3rem 1.25rem; }
       .cta-band h2 { font-size: 1.6rem; }
     }
+
+    /* ---- Premium design layer ---- */
+    body { font-family: 'Inter', system-ui, sans-serif; background: #fafaf8; }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: 0.2px; }
+    header { background: rgba(18,19,21,0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: background .35s, box-shadow .35s; border-bottom: 1px solid rgba(246,174,20,0.25); }
+    header.scrolled { background: rgba(18,19,21,0.96); box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+    nav a { position: relative; padding: 0.25rem 0; }
+    nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--accent); transition: width .3s; }
+    nav a:hover::after { width: 100%; }
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(180deg, rgba(10,11,13,0.55) 0%, rgba(10,11,13,0.85) 100%), url("images/espresso-finished.jpg") center/cover no-repeat fixed; }
+    .hero .tagline { font-size: 0.9rem; }
+    .hero h1 { font-size: 3.4rem; line-height: 1.15; max-width: 920px; margin: 0 auto 1.2rem; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+    .hero p { font-size: 1.25rem; }
+    .js .hero > * { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+    .js .hero .tagline { animation-delay: .1s; }
+    .js .hero h1 { animation-delay: .25s; }
+    .js .hero > p { animation-delay: .4s; }
+    .js .hero .perks { animation-delay: .55s; }
+    .js .hero .btn { animation-delay: .7s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+    .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .btn { border-radius: 999px; padding: 1rem 2.6rem; letter-spacing: 0.3px; }
+    section h2 { font-size: 2.4rem; }
+    section h2::after { width: 80px; height: 3px; }
+    .lead { font-size: 1.1rem; color: #555; }
+    .card { background: #fff; border: 1px solid #eceae5; border-top: 4px solid var(--accent); border-radius: 14px; padding: 2.2rem; }
+    .card h3 { font-size: 1.45rem; }
+    .card ul { list-style: none; padding-left: 0; }
+    .card li { padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+    .card li::before { content: ""; position: absolute; left: 0; top: 0.85rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 0 0 2.4rem; }
+    .chip { background: transparent; border: 1.5px solid var(--dark); color: var(--dark); padding: 0.55rem 1.35rem; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 600; transition: all .25s; }
+    .chip:hover { background: var(--dark); color: #fff; }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: var(--dark); box-shadow: 0 6px 18px rgba(246,174,20,.35); }
+    .gallery { gap: 1.1rem; }
+    .gallery img { height: 280px; border-radius: 14px; cursor: zoom-in; box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+    .gallery img:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 18px 40px rgba(0,0,0,.2); }
+    .step-num { width: 64px; height: 64px; font-size: 1.4rem; }
+    .cta-band { background: linear-gradient(120deg, #121315 0%, #2a2d33 60%, #3a2e10 100%); }
+    .cta-band h2 { font-size: 2.4rem; }
+    .about-inner p { font-size: 1.15rem; }
+    footer { background: #0d0e10; color: #aaa; letter-spacing: 0.3px; }
+    footer img { height: 56px; }
+
+    /* Lightbox */
+    .lb { position: fixed; inset: 0; background: rgba(8,9,11,0.94); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 100; }
+    .lb.open { opacity: 1; pointer-events: auto; }
+    .lb img { max-width: 92vw; max-height: 88vh; border-radius: 12px; box-shadow: 0 24px 70px rgba(0,0,0,.7); object-fit: contain; transition: opacity .25s; }
+    .lb-x { position: absolute; top: 1rem; right: 1.25rem; background: none; border: 0; color: #fff; font-size: 2.6rem; line-height: 1; cursor: pointer; }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.12); border: 0; color: #fff; font-size: 1.8rem; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; transition: background .2s; }
+    .lb-prev:hover, .lb-next:hover { background: var(--accent); color: var(--dark); }
+    .lb-prev { left: 1rem; }
+    .lb-next { right: 1rem; }
+
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2.7rem; }
+      .gallery img { height: 230px; }
+      .hero { background-attachment: scroll; }
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.1rem; }
+      .gallery img { height: 160px; }
+      .card:hover, .gallery img:hover { transform: none; }
+      .lb-prev, .lb-next { width: 42px; height: 42px; font-size: 1.4rem; }
+    }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -169,110 +238,110 @@
 
   <section id="gallery">
     <h2>Our Work</h2>
-    <p class="lead">Recent kitchen and cabinet projects.</p>
-    <div class="gallery">
-      <img src="images/kitchen-island.jpg" alt="Kitchen with white shaker cabinets and a waterfall marble island">
-      <img src="images/kitchen-range.jpg" alt="White shaker cabinets with a range hood and marble backsplash">
-      <img src="images/kitchen-stools.jpg" alt="Kitchen island with white stools and marble countertop">
-      <img src="images/kitchen-island-2.jpg" alt="Kitchen with white cabinets and marble island">
-      <img src="images/kitchen-sink.jpg" alt="Kitchen sink area with white cabinets and stainless steel appliances">
-      <img src="images/kitchen-island-3.jpg" alt="Long kitchen island with drawers and marble top">
-      <img src="images/cabinets-install-1.jpg" alt="White cabinets installed in a kitchen corner">
-      <img src="images/cabinets-install-2.jpg" alt="White cabinets installed along a kitchen wall">
-      <img src="images/oak-kitchen-1.jpg" alt="Oak shaker kitchen cabinets with a waterfall island and pendant lights">
-      <img src="images/oak-kitchen-2.jpg" alt="Oak kitchen with farmhouse sink, tile backsplash, and island">
-      <img src="images/oak-kitchen-3.jpg" alt="Oak shaker kitchen cabinets with a range hood and tile backsplash">
-      <img src="images/oak-kitchen-4.jpg" alt="Oak kitchen with stainless steel range and tile backsplash">
-      <img src="images/cream-kitchen-1.jpg" alt="Cream kitchen with raised-panel cabinets and a marble island">
-      <img src="images/cream-kitchen-2.jpg" alt="Cream kitchen with a view window and waterfall island">
-      <img src="images/cream-kitchen-3.jpg" alt="Cream kitchen with double ovens and a chandelier">
-      <img src="images/cream-kitchen-4.jpg" alt="Cream kitchen with a large island and sink by the window">
-      <img src="images/cream-kitchen-5.jpg" alt="Large cream kitchen with two islands and a hillside view">
-      <img src="images/cream-kitchen-6.jpg" alt="Cream kitchen with stainless steel refrigerator and a waterfall island">
-      <img src="images/white-kitchen-1.jpg" alt="White shaker kitchen with open shelving and marble-look backsplash" loading="lazy">
-      <img src="images/white-kitchen-2.jpg" alt="White shaker pantry wall with marble countertop" loading="lazy">
-      <img src="images/white-kitchen-3.jpg" alt="White shaker tall pantry cabinets and coffee station" loading="lazy">
-      <img src="images/white-kitchen-4.jpg" alt="White shaker kitchen with gas range, farmhouse sink, and open shelves" loading="lazy">
-      <img src="images/white-kitchen-5.jpg" alt="White U-shaped kitchen with marble-look countertops" loading="lazy">
-      <img src="images/white-kitchen-6.jpg" alt="White kitchen with marble-look countertops and a window" loading="lazy">
-      <img src="images/white-galley-1.jpg" alt="White galley kitchen with a wood door at the end" loading="lazy">
-      <img src="images/white-galley-2.jpg" alt="White galley kitchen with farmhouse sink and marble countertops" loading="lazy">
-      <img src="images/white-galley-3.jpg" alt="White galley kitchen with wide view and marble countertops" loading="lazy">
-      <img src="images/white-galley-4.jpg" alt="White galley kitchen with range and range hood" loading="lazy">
-      <img src="images/modern-kitchen-1.jpg" alt="Modern kitchen with light oak cabinets, an island, and tile backsplash" loading="lazy">
-      <img src="images/modern-kitchen-2.jpg" alt="Modern kitchen with waterfall island and dark cabinet accents" loading="lazy">
-      <img src="images/modern-kitchen-3.jpg" alt="Modern kitchen with a range hood and tile backsplash" loading="lazy">
-      <img src="images/modern-kitchen-4.jpg" alt="Modern kitchen with an island sink and walnut door" loading="lazy">
-      <img src="images/glossy-kitchen-1.jpg" alt="Glossy cream kitchen with a waterfall island and stone-look countertops" loading="lazy">
-      <img src="images/glossy-kitchen-2.jpg" alt="Glossy cream kitchen with tall cabinets and a french door refrigerator" loading="lazy">
-      <img src="images/glossy-kitchen-3.jpg" alt="Glossy cream cabinets and drawers beside a gas range" loading="lazy">
-      <img src="images/glossy-kitchen-4.jpg" alt="Glossy cream kitchen with a window over the sink" loading="lazy">
-      <img src="images/glossy-kitchen-5.jpg" alt="Glossy cream upper cabinets above a gas range" loading="lazy">
-      <img src="images/glossy-kitchen-6.jpg" alt="Glossy cream kitchen with tall cabinets and a waterfall island" loading="lazy">
-      <img src="images/glossy-kitchen-7.jpg" alt="Tall glossy cream pantry cabinets beside a dark wood door" loading="lazy">
-      <img src="images/maple-kitchen-1.jpg" alt="Maple shaker kitchen with glass-front cabinets and a range hood" loading="lazy">
-      <img src="images/maple-kitchen-2.jpg" alt="Maple kitchen with a glass-front pantry and stainless steel refrigerator" loading="lazy">
-      <img src="images/maple-kitchen-3.jpg" alt="Maple kitchen with marble-look backsplash and glass-front cabinets" loading="lazy">
-      <img src="images/maple-kitchen-4.jpg" alt="Maple kitchen with glass-front cabinets and a marble-look backsplash" loading="lazy">
-      <img src="images/maple-kitchen-5.jpg" alt="Maple kitchen with a sink under a window and stainless steel dishwasher" loading="lazy">
-      <img src="images/maple-kitchen-6.jpg" alt="Maple pantry cabinets beside a stacked washer and dryer" loading="lazy">
-      <img src="images/espresso-install-1.jpg" alt="Espresso shaker cabinets during installation with a plywood countertop" loading="lazy">
-      <img src="images/espresso-install-2.jpg" alt="Espresso shaker kitchen during installation beside an arched doorway" loading="lazy">
-      <img src="images/espresso-install-3.jpg" alt="Espresso shaker kitchen during installation under a new window" loading="lazy">
-      <img src="images/espresso-finished.jpg" alt="Finished espresso shaker kitchen with mosaic backsplash and herringbone floor" loading="lazy">
-      <img src="images/batch-kitchen-1.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-2.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-3.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-4.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-5.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-6.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-7.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-8.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-9.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-10.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-11.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-12.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-13.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-14.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-15.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-16.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-17.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-18.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-19.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch-kitchen-20.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
-      <img src="images/batch2-1.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-2.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-3.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-4.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-5.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-6.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-7.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-8.jpg" alt="Navy vanity with quartz top and chrome faucet" loading="lazy">
-      <img src="images/batch2-9.jpg" alt="White shaker built-in cabinet nook with a counter" loading="lazy">
-      <img src="images/batch2-10.jpg" alt="White shaker built-in cabinet nook with a counter" loading="lazy">
-      <img src="images/batch2-11.jpg" alt="Navy vanity with quartz top and chrome faucet" loading="lazy">
-      <img src="images/batch2-12.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-13.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
-      <img src="images/batch2-14.jpg" alt="White shaker kitchen with navy lower cabinets" loading="lazy">
-      <img src="images/batch2-15.jpg" alt="White shaker kitchen with navy lower cabinets" loading="lazy">
+    <p class="lead">Recent kitchen, bathroom, and closet projects.</p>
+    <div class="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="kitchen">Kitchens</button>
+      <button class="chip" data-f="bath">Bathrooms</button>
+      <button class="chip" data-f="closet">Closets</button>
     </div>
-  </section>
-
-  <section id="closets">
-    <h2>Custom Closets</h2>
-    <p class="lead">Built-in closet systems with hanging rods, shelving, and drawers.</p>
     <div class="gallery">
-      <img src="images/closet-1.jpg" alt="White custom closet with hanging rods, shelves, and drawers" loading="lazy">
-      <img src="images/closet-2.jpg" alt="White walk-in closet with shelves and drawer units" loading="lazy">
-      <img src="images/closet-3.jpg" alt="White closet system with black hanging rods and open shelving" loading="lazy">
-      <img src="images/closet-4.jpg" alt="Narrow white walk-in closet with shelves and hanging rods" loading="lazy">
-      <img src="images/wood-closet-1.jpg" alt="Wood-tone corner closet with shoe shelves and a hanging rod" loading="lazy">
-      <img src="images/wood-closet-2.jpg" alt="Wood-tone walk-in closet with open shelving and wood floors" loading="lazy">
-      <img src="images/wood-closet-3.jpg" alt="Wood-tone closet with tall shelving units beside a white door" loading="lazy">
-      <img src="images/wood-closet-4.jpg" alt="Wood-tone closet with hanging sections and cubbies" loading="lazy">
-      <img src="images/wood-closet-5.jpg" alt="Wood-tone corner closet with a center column of shelves" loading="lazy">
-      <img src="images/wood-closet-6.jpg" alt="Wood-tone walk-in closet with shelves and drawers on both sides" loading="lazy">
-      <img src="images/wood-closet-7.jpg" alt="Wood-tone walk-in closet with shoe shelves beside a white door" loading="lazy">
+      <img data-cat="kitchen" src="images/kitchen-island.jpg" alt="Kitchen with white shaker cabinets and a waterfall marble island">
+      <img data-cat="kitchen" src="images/kitchen-range.jpg" alt="White shaker cabinets with a range hood and marble backsplash">
+      <img data-cat="kitchen" src="images/kitchen-stools.jpg" alt="Kitchen island with white stools and marble countertop">
+      <img data-cat="kitchen" src="images/kitchen-island-2.jpg" alt="Kitchen with white cabinets and marble island">
+      <img data-cat="kitchen" src="images/kitchen-sink.jpg" alt="Kitchen sink area with white cabinets and stainless steel appliances">
+      <img data-cat="kitchen" src="images/kitchen-island-3.jpg" alt="Long kitchen island with drawers and marble top">
+      <img data-cat="kitchen" src="images/cabinets-install-1.jpg" alt="White cabinets installed in a kitchen corner">
+      <img data-cat="kitchen" src="images/cabinets-install-2.jpg" alt="White cabinets installed along a kitchen wall">
+      <img data-cat="kitchen" src="images/oak-kitchen-1.jpg" alt="Oak shaker kitchen cabinets with a waterfall island and pendant lights">
+      <img data-cat="kitchen" src="images/oak-kitchen-2.jpg" alt="Oak kitchen with farmhouse sink, tile backsplash, and island">
+      <img data-cat="kitchen" src="images/oak-kitchen-3.jpg" alt="Oak shaker kitchen cabinets with a range hood and tile backsplash">
+      <img data-cat="kitchen" src="images/oak-kitchen-4.jpg" alt="Oak kitchen with stainless steel range and tile backsplash">
+      <img data-cat="kitchen" src="images/cream-kitchen-1.jpg" alt="Cream kitchen with raised-panel cabinets and a marble island">
+      <img data-cat="kitchen" src="images/cream-kitchen-2.jpg" alt="Cream kitchen with a view window and waterfall island">
+      <img data-cat="kitchen" src="images/cream-kitchen-3.jpg" alt="Cream kitchen with double ovens and a chandelier">
+      <img data-cat="kitchen" src="images/cream-kitchen-4.jpg" alt="Cream kitchen with a large island and sink by the window">
+      <img data-cat="kitchen" src="images/cream-kitchen-5.jpg" alt="Large cream kitchen with two islands and a hillside view">
+      <img data-cat="kitchen" src="images/cream-kitchen-6.jpg" alt="Cream kitchen with stainless steel refrigerator and a waterfall island">
+      <img data-cat="kitchen" src="images/white-kitchen-1.jpg" alt="White shaker kitchen with open shelving and marble-look backsplash" loading="lazy">
+      <img data-cat="kitchen" src="images/white-kitchen-2.jpg" alt="White shaker pantry wall with marble countertop" loading="lazy">
+      <img data-cat="kitchen" src="images/white-kitchen-3.jpg" alt="White shaker tall pantry cabinets and coffee station" loading="lazy">
+      <img data-cat="kitchen" src="images/white-kitchen-4.jpg" alt="White shaker kitchen with gas range, farmhouse sink, and open shelves" loading="lazy">
+      <img data-cat="kitchen" src="images/white-kitchen-5.jpg" alt="White U-shaped kitchen with marble-look countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/white-kitchen-6.jpg" alt="White kitchen with marble-look countertops and a window" loading="lazy">
+      <img data-cat="kitchen" src="images/white-galley-1.jpg" alt="White galley kitchen with a wood door at the end" loading="lazy">
+      <img data-cat="kitchen" src="images/white-galley-2.jpg" alt="White galley kitchen with farmhouse sink and marble countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/white-galley-3.jpg" alt="White galley kitchen with wide view and marble countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/white-galley-4.jpg" alt="White galley kitchen with range and range hood" loading="lazy">
+      <img data-cat="kitchen" src="images/modern-kitchen-1.jpg" alt="Modern kitchen with light oak cabinets, an island, and tile backsplash" loading="lazy">
+      <img data-cat="kitchen" src="images/modern-kitchen-2.jpg" alt="Modern kitchen with waterfall island and dark cabinet accents" loading="lazy">
+      <img data-cat="kitchen" src="images/modern-kitchen-3.jpg" alt="Modern kitchen with a range hood and tile backsplash" loading="lazy">
+      <img data-cat="kitchen" src="images/modern-kitchen-4.jpg" alt="Modern kitchen with an island sink and walnut door" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-1.jpg" alt="Glossy cream kitchen with a waterfall island and stone-look countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-2.jpg" alt="Glossy cream kitchen with tall cabinets and a french door refrigerator" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-3.jpg" alt="Glossy cream cabinets and drawers beside a gas range" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-4.jpg" alt="Glossy cream kitchen with a window over the sink" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-5.jpg" alt="Glossy cream upper cabinets above a gas range" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-6.jpg" alt="Glossy cream kitchen with tall cabinets and a waterfall island" loading="lazy">
+      <img data-cat="kitchen" src="images/glossy-kitchen-7.jpg" alt="Tall glossy cream pantry cabinets beside a dark wood door" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-1.jpg" alt="Maple shaker kitchen with glass-front cabinets and a range hood" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-2.jpg" alt="Maple kitchen with a glass-front pantry and stainless steel refrigerator" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-3.jpg" alt="Maple kitchen with marble-look backsplash and glass-front cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-4.jpg" alt="Maple kitchen with glass-front cabinets and a marble-look backsplash" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-5.jpg" alt="Maple kitchen with a sink under a window and stainless steel dishwasher" loading="lazy">
+      <img data-cat="kitchen" src="images/maple-kitchen-6.jpg" alt="Maple pantry cabinets beside a stacked washer and dryer" loading="lazy">
+      <img data-cat="kitchen" src="images/espresso-install-1.jpg" alt="Espresso shaker cabinets during installation with a plywood countertop" loading="lazy">
+      <img data-cat="kitchen" src="images/espresso-install-2.jpg" alt="Espresso shaker kitchen during installation beside an arched doorway" loading="lazy">
+      <img data-cat="kitchen" src="images/espresso-install-3.jpg" alt="Espresso shaker kitchen during installation under a new window" loading="lazy">
+      <img data-cat="kitchen" src="images/espresso-finished.jpg" alt="Finished espresso shaker kitchen with mosaic backsplash and herringbone floor" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-1.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-2.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-3.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-4.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-5.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-6.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-7.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-8.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-9.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-10.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-11.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-12.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-13.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-14.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-15.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-16.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-17.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-18.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-19.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch-kitchen-20.jpg" alt="Kitchen remodel with custom cabinets by AD Cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-1.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-2.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-3.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-4.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-5.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-6.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-7.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="bath" src="images/batch2-8.jpg" alt="Navy vanity with quartz top and chrome faucet" loading="lazy">
+      <img data-cat="bath" src="images/batch2-9.jpg" alt="White shaker built-in cabinet nook with a counter" loading="lazy">
+      <img data-cat="bath" src="images/batch2-10.jpg" alt="White shaker built-in cabinet nook with a counter" loading="lazy">
+      <img data-cat="bath" src="images/batch2-11.jpg" alt="Navy vanity with quartz top and chrome faucet" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-12.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-13.jpg" alt="White shaker kitchen with quartz countertops" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-14.jpg" alt="White shaker kitchen with navy lower cabinets" loading="lazy">
+      <img data-cat="kitchen" src="images/batch2-15.jpg" alt="White shaker kitchen with navy lower cabinets" loading="lazy">
+    
+      <img data-cat="closet" src="images/closet-1.jpg" alt="White custom closet with hanging rods, shelves, and drawers" loading="lazy">
+      <img data-cat="closet" src="images/closet-2.jpg" alt="White walk-in closet with shelves and drawer units" loading="lazy">
+      <img data-cat="closet" src="images/closet-3.jpg" alt="White closet system with black hanging rods and open shelving" loading="lazy">
+      <img data-cat="closet" src="images/closet-4.jpg" alt="Narrow white walk-in closet with shelves and hanging rods" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-1.jpg" alt="Wood-tone corner closet with shoe shelves and a hanging rod" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-2.jpg" alt="Wood-tone walk-in closet with open shelving and wood floors" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-3.jpg" alt="Wood-tone closet with tall shelving units beside a white door" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-4.jpg" alt="Wood-tone closet with hanging sections and cubbies" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-5.jpg" alt="Wood-tone corner closet with a center column of shelves" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-6.jpg" alt="Wood-tone walk-in closet with shelves and drawers on both sides" loading="lazy">
+      <img data-cat="closet" src="images/wood-closet-7.jpg" alt="Wood-tone walk-in closet with shoe shelves beside a white door" loading="lazy">
     </div>
   </section>
 
@@ -305,5 +374,54 @@
 
   <a class="call-fab" href="tel:+18182848110">Call Now</a>
 
+  <div class="lb" id="lb">
+    <button class="lb-x" aria-label="Close">&times;</button>
+    <button class="lb-prev" aria-label="Previous photo">&#10094;</button>
+    <img id="lb-img" alt="">
+    <button class="lb-next" aria-label="Next photo">&#10095;</button>
+  </div>
+  <script>
+    document.documentElement.classList.add('js');
+
+    const header = document.querySelector('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('section, .cta-band, footer').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+    const photos = [...document.querySelectorAll('#gallery .gallery img')];
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(btn => btn.addEventListener('click', () => {
+      chips.forEach(c => c.classList.toggle('active', c === btn));
+      const f = btn.dataset.f;
+      photos.forEach(img => { img.style.display = (f === 'all' || img.dataset.cat === f) ? '' : 'none'; });
+    }));
+
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+    let list = [], current = 0;
+    const visible = () => photos.filter(i => i.style.display !== 'none');
+    const render = () => { lbImg.src = list[current].src; lbImg.alt = list[current].alt; };
+    function openAt(img) {
+      list = visible(); current = list.indexOf(img);
+      render(); lb.classList.add('open'); document.body.style.overflow = 'hidden';
+    }
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+    function step(d) { list = visible(); current = (current + d + list.length) % list.length; render(); }
+    photos.forEach(img => img.addEventListener('click', () => openAt(img)));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-x')) close(); });
+    lb.querySelector('.lb-next').addEventListener('click', e => { e.stopPropagation(); step(1); });
+    lb.querySelector('.lb-prev').addEventListener('click', e => { e.stopPropagation(); step(-1); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    });
+  </script>
 </body>
 </html>

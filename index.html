@@ -44,10 +44,32 @@
     .contact-box p { margin-bottom: 0.5rem; font-size: 1.1rem; }
     footer { background: var(--dark); color: #ccc; text-align: center; padding: 2rem; font-size: 0.9rem; }
     footer img { height: 48px; margin-bottom: 0.75rem; }
+    img { max-width: 100%; }
+    @media (max-width: 900px) {
+      section { padding: 3.5rem 1.5rem; }
+      .hero { padding: 4.5rem 1.5rem; }
+      .hero h1 { font-size: 2.2rem; }
+      .gallery { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+      .gallery img { height: 220px; }
+      .services { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    }
     @media (max-width: 600px) {
-      .hero h1 { font-size: 2rem; }
-      nav a { margin-left: 1rem; }
-      .brand img { height: 44px; }
+      header { padding: 0.6rem 1rem; justify-content: center; }
+      .brand img { height: 42px; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; }
+      nav a { margin: 0.25rem 0.6rem; font-size: 0.95rem; }
+      .hero { padding: 3.5rem 1.25rem; }
+      .hero h1 { font-size: 1.8rem; line-height: 1.25; }
+      .hero p { font-size: 1.05rem; }
+      .perks { flex-direction: column; align-items: center; gap: 0.6rem; }
+      .btn { width: 100%; max-width: 320px; padding: 0.95rem 1.5rem; }
+      section { padding: 3rem 1.25rem; }
+      section h2 { font-size: 1.7rem; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .gallery img { height: 150px; border-radius: 6px; }
+      .gallery img:hover { transform: none; }
+      .card:hover { transform: none; }
+      .services { grid-template-columns: 1fr; }
     }
   </style>
 </head>

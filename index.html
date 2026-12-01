@@ -391,7 +391,7 @@
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0, rootMargin: '0px 0px -5% 0px' });
-    document.querySelectorAll('section, .cta-band, footer').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+    document.querySelectorAll('.card, .step, .cta-band, footer').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 
     const photos = [...document.querySelectorAll('#gallery .gallery img')];
     const chips = document.querySelectorAll('.chip');

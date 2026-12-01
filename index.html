@@ -151,6 +151,16 @@
       .card:hover, .gallery img:hover { transform: none; }
       .lb-prev, .lb-next { width: 42px; height: 42px; font-size: 1.4rem; }
     }
+
+    /* Logo: blend into the dark header, no visible box */
+    .brand { display: flex; align-items: center; padding: 0.2rem 0; }
+    .brand img { height: 78px; width: auto; mix-blend-mode: lighten; filter: drop-shadow(0 2px 8px rgba(246,174,20,0.25)); transition: transform .3s; }
+    .brand:hover img { transform: scale(1.04); }
+    header { padding: 0.4rem 2rem; }
+    @media (max-width: 600px) {
+      .brand img { height: 60px; }
+      header { padding: 0.5rem 1rem; }
+    }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

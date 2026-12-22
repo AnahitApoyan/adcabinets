@@ -3,8 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AD Cabinets | Full Remodeling: Kitchens, Bathrooms and Closets</title>
-  <meta name="description" content="AD Cabinets does full remodeling for kitchens, bathrooms, and closets. Custom design, high quality, affordable prices, and on-time installation. Free estimates.">
+  <title>AD Cabinets | Custom Kitchen, Bathroom &amp; Closet Remodeling in California</title>
+  <meta name="description" content="AD Cabinets offers full remodeling for kitchens, bathrooms, and closets, with custom cabinet design and careful installation. Request a free in-home estimate.">
+  <link rel="canonical" href="https://anahitapoyan.github.io/adcabinets/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AD Cabinets | Kitchens, Bathrooms & Closets Designed Around How You Live">
+  <meta property="og:description" content="Custom kitchen, bathroom, and closet remodeling with careful installation. Request a free in-home estimate.">
+  <meta property="og:image" content="https://anahitapoyan.github.io/adcabinets/images/espresso-finished.jpg">
+  <meta name="theme-color" content="#121315">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "AD Cabinets",
+    "url": "https://anahitapoyan.github.io/adcabinets/",
+    "telephone": "+1-818-284-8110",
+    "email": "adcabinetsad@gmail.com",
+    "image": "https://anahitapoyan.github.io/adcabinets/images/espresso-finished.jpg",
+    "sameAs": ["https://www.instagram.com/adcabinetsad/"],
+    "description": "Custom kitchen, bathroom, and closet remodeling with careful installation. Free in-home estimates."
+  }
+  </script>
   <style>
     :root {
       --dark: #121315;
@@ -152,6 +171,29 @@
       .lb-prev, .lb-next { width: 42px; height: 42px; font-size: 1.4rem; }
     }
 
+    .hero-sub { margin: 1.4rem 0 0; font-size: 1rem; }
+    .hero-sub a { color: #fff; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+    .trust-bar { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-bottom: 1px solid #eceae5; text-align: center; }
+    .trust-bar div { padding: 1.3rem 1rem; color: #555; font-size: 0.98rem; border-right: 1px solid #eceae5; }
+    .trust-bar div:last-child { border-right: 0; }
+    .trust-bar strong { display: block; color: var(--dark); font-family: 'Playfair Display', Georgia, serif; font-size: 1.25rem; }
+    .faq { max-width: 820px; }
+    .faq details { border-bottom: 1px solid #e4e1da; padding: 1.1rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; color: var(--dark); list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; float: right; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+    .faq details[open] summary::after { content: "\2013"; }
+    .faq details p { margin-top: 0.7rem; color: #555; }
+    @media (max-width: 900px) {
+      .trust-bar { grid-template-columns: repeat(2, 1fr); }
+      .trust-bar div:nth-child(2) { border-right: 0; }
+      .trust-bar div:nth-child(-n+2) { border-bottom: 1px solid #eceae5; }
+    }
+    @media (max-width: 600px) {
+      .trust-bar div { font-size: 0.9rem; padding: 1rem 0.5rem; }
+      .trust-bar strong { font-size: 1.1rem; }
+    }
+
     /* Logo: blend into the dark header, no visible box */
     .brand { display: flex; align-items: center; padding: 0.2rem 0; }
     .brand img { height: 78px; width: auto; mix-blend-mode: lighten; filter: drop-shadow(0 2px 8px rgba(246,174,20,0.25)); transition: transform .3s; }
@@ -174,21 +216,30 @@
       <a href="#services">Services</a>
       <a href="#gallery">Our Work</a>
       <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <div class="hero" id="top">
-    <p class="tagline">Full Remodeling</p>
-    <h1>Kitchens, Bathrooms and Closets That Feel Like Home</h1>
-    <p>We create a more convenient, comfortable space in your kitchen, bathroom, and closet, with custom design and careful installation.</p>
+    <p class="tagline">Full Remodeling &middot; Custom Cabinetry</p>
+    <h1>Kitchens, Bathrooms &amp; Closets Designed Around How You Live</h1>
+    <p>Custom cabinet design and careful installation that make your kitchen, bathroom, or closet more convenient and more comfortable every day.</p>
     <ul class="perks">
+      <li>Free in-home estimates</li>
       <li>Custom design</li>
-      <li>High quality</li>
-      <li>Affordable price</li>
-      <li>On-time installation</li>
+      <li>Careful installation</li>
+      <li>Clean job sites</li>
     </ul>
     <a class="btn" href="#contact">Request a Free Estimate</a>
+    <p class="hero-sub"><a href="#gallery">See our recent projects &rarr;</a></p>
+  </div>
+
+  <div class="trust-bar">
+    <div><strong>Free</strong> in-home estimates</div>
+    <div><strong>Custom</strong> &amp; pre-made options</div>
+    <div><strong>3 rooms</strong>: kitchens, bathrooms, closets</div>
+    <div><strong>On-time</strong> installation</div>
   </div>
 
   <section id="services">
@@ -358,6 +409,26 @@
       <h2>About AD Cabinets</h2>
       <p>AD Cabinets is a full remodeling company focused on convenient, well-designed spaces in kitchens and bathrooms. We focus on high quality work, affordable pricing, and installation that finishes on time.</p>
     </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Common Questions</h2>
+    <details>
+      <summary>Do you offer free estimates?</summary>
+      <p>Yes. We talk through your goals and budget, and we can visit your home to measure before we quote the project.</p>
+    </details>
+    <details>
+      <summary>Can I choose my own cabinet style and finish?</summary>
+      <p>Yes. We build custom cabinets and also offer pre-made options, and we help you choose a style and finish that fits your home.</p>
+    </details>
+    <details>
+      <summary>Do you only install cabinets, or the whole room?</summary>
+      <p>Both. We handle everything from a single vanity or closet system to a full kitchen remodel. Tell us the scope and we will confirm what is included.</p>
+    </details>
+    <details>
+      <summary>How do I get started?</summary>
+      <p>Call (818) 284-8110, email adcabinetsad@gmail.com, or request a free estimate below. We will reply to set up a consultation.</p>
+    </details>
   </section>
 
   <div class="cta-band">
